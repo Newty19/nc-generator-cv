@@ -1,0 +1,224 @@
+<form [formGroup]="form" class="cv-form" autocomplete="off">
+
+  <!-- ── PERSONAL INFO ─────────────────────────────────────────── -->
+  <section class="form-section" formGroupName="personalInfo">
+    <h3 class="section-title">Personal Info</h3>
+
+    <div class="form-row">
+      <label>Full Name</label>
+      <input type="text" formControlName="name" placeholder="Eduardo Rodríguez" />
+    </div>
+    <div class="form-row">
+      <label>Phone</label>
+      <input type="text" formControlName="phone" placeholder="+52 614 509 0970" />
+    </div>
+    <div class="form-row">
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="you@example.com" />
+    </div>
+    <div class="form-row">
+      <label>LinkedIn</label>
+      <input type="text" formControlName="linkedin" placeholder="linkedin.com/in/yourprofile" />
+    </div>
+    <div class="form-row">
+      <label>GitHub</label>
+      <input type="text" formControlName="github" placeholder="github.com/youruser (optional)" />
+    </div>
+  </section>
+
+  <!-- ── EDUCATION ─────────────────────────────────────────────── -->
+  <section class="form-section">
+    <div class="section-header">
+      <h3 class="section-title">Education</h3>
+      <button type="button" class="btn-add" (click)="addEducation()">+ Add</button>
+    </div>
+
+    <div formArrayName="education">
+      <div
+        *ngFor="let edu of educationArray.controls; let i = index"
+        [formGroupName]="i"
+        class="array-entry"
+      >
+        <div class="entry-header">
+          <span class="entry-label">Entry {{ i + 1 }}</span>
+          <button type="button" class="btn-remove" (click)="removeEducation(i)" *ngIf="educationArray.length > 1">✕</button>
+        </div>
+        <div class="form-row">
+          <label>Institution</label>
+          <input type="text" formControlName="institution" placeholder="Universidad Autónoma de Chihuahua" />
+        </div>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>Location</label>
+            <input type="text" formControlName="location" placeholder="Chihuahua, Mexico" />
+          </div>
+          <div class="form-row">
+            <label>Degree</label>
+            <input type="text" formControlName="degree" placeholder="Computer Science Engineering" />
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>Start Date</label>
+            <input type="text" formControlName="startDate" placeholder="January 2020" />
+          </div>
+          <div class="form-row">
+            <label>End Date</label>
+            <input type="text" formControlName="endDate" placeholder="June 2024" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EXPERIENCE ────────────────────────────────────────────── -->
+  <section class="form-section">
+    <div class="section-header">
+      <h3 class="section-title">Experience</h3>
+      <button type="button" class="btn-add" (click)="addExperience()">+ Add</button>
+    </div>
+
+    <div formArrayName="experience">
+      <div
+        *ngFor="let exp of experienceArray.controls; let i = index"
+        [formGroupName]="i"
+        class="array-entry"
+      >
+        <div class="entry-header">
+          <span class="entry-label">Entry {{ i + 1 }}</span>
+          <div class="entry-header-actions">
+            <label class="checkbox-label">
+              <input type="checkbox" [formControl]="asFormGroup(exp).get('isInternship')!" />
+              Internship
+            </label>
+            <button type="button" class="btn-remove" (click)="removeExperience(i)" *ngIf="experienceArray.length > 1">✕</button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label>Job Title</label>
+          <input type="text" formControlName="title" placeholder="Full-Stack Software Developer" />
+        </div>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>Company</label>
+            <input type="text" formControlName="company" placeholder="Createga" />
+          </div>
+          <div class="form-row">
+            <label>Location</label>
+            <input type="text" formControlName="location" placeholder="Chihuahua, Mexico" />
+          </div>
+        </div>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>Start Date</label>
+            <input type="text" formControlName="startDate" placeholder="Oct 2024" />
+          </div>
+          <div class="form-row">
+            <label>End Date</label>
+            <input type="text" formControlName="endDate" placeholder="Today" />
+          </div>
+        </div>
+
+        <!-- Bullets -->
+        <div class="bullets-section">
+          <div class="bullets-header">
+            <label class="bullets-label">Bullet Points</label>
+            <button type="button" class="btn-add-small" (click)="addBullet(asFormGroup(exp))">+ Add bullet</button>
+          </div>
+          <div formArrayName="bullets">
+            <div
+              *ngFor="let bullet of bulletsArray(asFormGroup(exp)).controls; let j = index"
+              class="bullet-row"
+            >
+              <span class="bullet-icon">•</span>
+              <input type="text" [formControlName]="j" placeholder="Describe your responsibility or achievement" />
+              <button
+                type="button"
+                class="btn-remove-small"
+                (click)="removeBullet(asFormGroup(exp), j)"
+                *ngIf="bulletsArray(asFormGroup(exp)).length > 1"
+              >✕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROJECTS ──────────────────────────────────────────────── -->
+  <section class="form-section">
+    <div class="section-header">
+      <h3 class="section-title">Projects</h3>
+      <button type="button" class="btn-add" (click)="addProject()">+ Add</button>
+    </div>
+
+    <div formArrayName="projects">
+      <div
+        *ngFor="let proj of projectsArray.controls; let i = index"
+        [formGroupName]="i"
+        class="array-entry"
+      >
+        <div class="entry-header">
+          <span class="entry-label">Project {{ i + 1 }}</span>
+          <button type="button" class="btn-remove" (click)="removeProject(i)" *ngIf="projectsArray.length > 1">✕</button>
+        </div>
+        <div class="form-row">
+          <label>Project Name</label>
+          <input type="text" formControlName="name" placeholder="Project Manager" />
+        </div>
+        <div class="form-row-2col">
+          <div class="form-row">
+            <label>Technologies</label>
+            <input type="text" formControlName="technologies" placeholder="HTML, CSS, Vue, MongoDB" />
+          </div>
+          <div class="form-row">
+            <label>Date</label>
+            <input type="text" formControlName="date" placeholder="April 2023" />
+          </div>
+        </div>
+
+        <!-- Bullets -->
+        <div class="bullets-section">
+          <div class="bullets-header">
+            <label class="bullets-label">Bullet Points</label>
+            <button type="button" class="btn-add-small" (click)="addBullet(asFormGroup(proj))">+ Add bullet</button>
+          </div>
+          <div formArrayName="bullets">
+            <div
+              *ngFor="let bullet of bulletsArray(asFormGroup(proj)).controls; let j = index"
+              class="bullet-row"
+            >
+              <span class="bullet-icon">•</span>
+              <input type="text" [formControlName]="j" placeholder="Describe what you built or your role" />
+              <button
+                type="button"
+                class="btn-remove-small"
+                (click)="removeBullet(asFormGroup(proj), j)"
+                *ngIf="bulletsArray(asFormGroup(proj)).length > 1"
+              >✕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TECHNICAL SKILLS ──────────────────────────────────────── -->
+  <section class="form-section" formGroupName="skills">
+    <h3 class="section-title">Technical Skills</h3>
+
+    <div class="form-row">
+      <label>Languages</label>
+      <input type="text" formControlName="languages" placeholder="C#, TypeScript, JavaScript, Python" />
+    </div>
+    <div class="form-row">
+      <label>Frameworks / Technologies</label>
+      <input type="text" formControlName="frameworks" placeholder="Angular 18, .NET 8, Node.js, Bootstrap 5" />
+    </div>
+    <div class="form-row">
+      <label>Developer Tools</label>
+      <input type="text" formControlName="tools" placeholder="Git, VSCode, Docker" />
+    </div>
+  </section>
+
+</form>

@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+
+:host {
+  display: block;
+}
+
+.cv-page {
+  font-family: 'EB Garamond', 'Georgia', serif;
+  font-size: 10.5pt;
+  line-height: 1.35;
+  color: #000;
+  background: #fff;
+  padding: 20mm 18mm 16mm 18mm;
+  width: 210mm;
+  min-height: 297mm;
+  box-sizing: border-box;
+}
+
+/* ── HEADER ── */
+.cv-header {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.cv-name {
+  font-size: 22pt;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0 0 4px 0;
+}
+
+.cv-contacts {
+  font-size: 9.5pt;
+  color: #000;
+}
+
+/* ── SECTIONS ── */
+.cv-section {
+  margin-top: 10px;
+}
+
+.cv-section-title {
+  font-size: 11pt;
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  font-feature-settings: 'smcp';
+  margin: 0 0 1px 0;
+
+  // Fallback for fonts without small-caps: manual uppercase styling
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.cv-section-rule {
+  border: none;
+  border-top: 0.6px solid #000;
+  margin: 1px 0 6px 0;
+}
+
+/* ── ENTRIES ── */
+.cv-entry {
+  margin-bottom: 6px;
+}
+
+.cv-entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cv-entry-main {
+  font-weight: 700;
+  font-size: 10.5pt;
+}
+
+.cv-entry-sub {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.cv-entry-sub-left {
+  font-style: italic;
+}
+
+.cv-entry-right {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-size: 10pt;
+}
+
+.cv-dates {
+  font-style: italic;
+}
+
+.cv-company {
+  font-style: italic;
+  font-size: 10pt;
+}
+
+.cv-tech {
+  font-weight: 400;
+  font-size: 10pt;
+}
+
+/* ── BULLETS ── */
+.cv-bullets {
+  margin: 2px 0 0 0;
+  padding-left: 16px;
+  list-style-type: disc;
+
+  li {
+    margin-bottom: 1px;
+    font-size: 10pt;
+    line-height: 1.3;
+  }
+}
+
+/* ── SKILLS ── */
+.cv-skills {
+  p {
+    margin: 1px 0;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+}

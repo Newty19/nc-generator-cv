@@ -1,0 +1,38 @@
+<div class="app-shell">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="topbar-icon">📄</span>
+      <span class="topbar-title">CV Generator</span>
+    </div>
+    <button
+      class="btn-export"
+      (click)="exportPdf()"
+      [disabled]="exporting"
+    >
+      <span *ngIf="!exporting">⬇ Export PDF</span>
+      <span *ngIf="exporting">Generating…</span>
+    </button>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="app-main">
+
+    <!-- LEFT: FORM -->
+    <aside class="panel panel-form">
+      <app-cv-form />
+    </aside>
+
+    <!-- RIGHT: PREVIEW -->
+    <section class="panel panel-preview">
+      <div class="preview-label">Preview</div>
+      <div class="preview-scroll">
+        <div class="preview-paper-wrapper">
+          <app-cv-template #cvTemplateRef />
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>

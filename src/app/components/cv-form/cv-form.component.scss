@@ -1,0 +1,245 @@
+.cv-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.form-section {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e5e7eb;
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 12px 0;
+}
+
+.section-header .section-title {
+  margin-bottom: 0;
+}
+
+// ── INPUTS ──────────────────────────────────────────────────────
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+
+  label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #fafafa;
+    color: #111827;
+    box-sizing: border-box;
+    transition: border-color 0.15s, background 0.15s;
+
+    &:focus {
+      outline: none;
+      border-color: #6366f1;
+      background: #fff;
+    }
+
+    &::placeholder {
+      color: #c0c4cc;
+    }
+  }
+}
+
+.form-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+// ── ARRAY ENTRIES ────────────────────────────────────────────────
+
+.array-entry {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.entry-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.entry-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+// ── BULLETS ─────────────────────────────────────────────────────
+
+.bullets-section {
+  margin-top: 8px;
+}
+
+.bullets-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.bullets-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bullet-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+
+  .bullet-icon {
+    color: #9ca3af;
+    font-size: 14px;
+    flex-shrink: 0;
+    width: 12px;
+    text-align: center;
+  }
+
+  input {
+    flex: 1;
+    padding: 5px 9px;
+    font-size: 12.5px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    background: #fff;
+    color: #111827;
+    transition: border-color 0.15s;
+
+    &:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+
+    &::placeholder {
+      color: #c0c4cc;
+    }
+  }
+}
+
+// ── BUTTONS ─────────────────────────────────────────────────────
+
+.btn-add {
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6366f1;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #e0e7ff;
+  }
+}
+
+.btn-remove {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: #ef4444;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: #fee2e2;
+  }
+}
+
+.btn-add-small {
+  padding: 2px 9px;
+  font-size: 11px;
+  color: #6366f1;
+  background: transparent;
+  border: 1px dashed #a5b4fc;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background: #eef2ff;
+  }
+}
+
+.btn-remove-small {
+  padding: 2px 6px;
+  font-size: 11px;
+  color: #9ca3af;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover {
+    color: #ef4444;
+  }
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #6b7280;
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    cursor: pointer;
+    accent-color: #6366f1;
+  }
+}

@@ -1,0 +1,93 @@
+<div class="cv-page">
+
+  <!-- HEADER -->
+  <header class="cv-header">
+    <h1 class="cv-name">{{ cv().personalInfo.name }}</h1>
+    <div class="cv-contacts">
+      <span *ngIf="cv().personalInfo.phone">{{ cv().personalInfo.phone }}</span>
+      <span *ngIf="cv().personalInfo.phone && cv().personalInfo.email"> | </span>
+      <span *ngIf="cv().personalInfo.email">{{ cv().personalInfo.email }}</span>
+      <span *ngIf="cv().personalInfo.linkedin"> | </span>
+      <span *ngIf="cv().personalInfo.linkedin">{{ cv().personalInfo.linkedin }}</span>
+      <span *ngIf="cv().personalInfo.github"> | </span>
+      <span *ngIf="cv().personalInfo.github">{{ cv().personalInfo.github }}</span>
+    </div>
+  </header>
+
+  <!-- EDUCATION -->
+  <section *ngIf="cv().education.length > 0" class="cv-section">
+    <h2 class="cv-section-title">Education</h2>
+    <div class="cv-section-rule"></div>
+
+    <div *ngFor="let edu of cv().education" class="cv-entry">
+      <div class="cv-entry-header">
+        <span class="cv-entry-main">{{ edu.institution }}</span>
+        <span class="cv-entry-right">{{ edu.location }}</span>
+      </div>
+      <div class="cv-entry-sub">
+        <span class="cv-entry-sub-left">{{ edu.degree }}</span>
+        <span class="cv-entry-right cv-dates">{{ edu.startDate }} – {{ edu.endDate }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section *ngIf="cv().experience.length > 0" class="cv-section">
+    <h2 class="cv-section-title">Experience</h2>
+    <div class="cv-section-rule"></div>
+
+    <div *ngFor="let exp of cv().experience" class="cv-entry">
+      <div class="cv-entry-header">
+        <span class="cv-entry-main">
+          <span *ngIf="exp.isInternship">[Internship]</span>{{ exp.title }}
+        </span>
+        <span class="cv-entry-right cv-dates">{{ exp.startDate }} – {{ exp.endDate }}</span>
+      </div>
+      <div class="cv-entry-sub">
+        <span class="cv-entry-sub-left cv-company">{{ exp.company }}</span>
+        <span class="cv-entry-right cv-company">{{ exp.location }}</span>
+      </div>
+      <ul class="cv-bullets">
+        <li *ngFor="let bullet of exp.bullets" [innerHTML]="bullet"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section *ngIf="cv().projects.length > 0" class="cv-section">
+    <h2 class="cv-section-title">Projects</h2>
+    <div class="cv-section-rule"></div>
+
+    <div *ngFor="let proj of cv().projects" class="cv-entry">
+      <div class="cv-entry-header">
+        <span class="cv-entry-main">
+          {{ proj.name }}
+          <span *ngIf="proj.technologies" class="cv-tech"> | <em>{{ proj.technologies }}</em></span>
+        </span>
+        <span class="cv-entry-right cv-dates">{{ proj.date }}</span>
+      </div>
+      <ul class="cv-bullets">
+        <li *ngFor="let bullet of proj.bullets" [innerHTML]="bullet"></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TECHNICAL SKILLS -->
+  <section class="cv-section">
+    <h2 class="cv-section-title">Technical Skills</h2>
+    <div class="cv-section-rule"></div>
+
+    <div class="cv-skills">
+      <p *ngIf="cv().skills.languages">
+        <strong>Languages: </strong>{{ cv().skills.languages }}
+      </p>
+      <p *ngIf="cv().skills.frameworks">
+        <strong>Frameworks/Technologies: </strong>{{ cv().skills.frameworks }}
+      </p>
+      <p *ngIf="cv().skills.tools">
+        <strong>Developer Tools: </strong>{{ cv().skills.tools }}
+      </p>
+    </div>
+  </section>
+
+</div>
