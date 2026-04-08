@@ -10,7 +10,7 @@
     </div>
     <div class="form-row">
       <label>Phone</label>
-      <input type="text" formControlName="phone" placeholder="+52 614 509 0970" />
+      <input type="text" formControlName="phone" placeholder="+52 123 456 7890" />
     </div>
     <div class="form-row">
       <label>Email</label>
@@ -88,7 +88,7 @@
           <span class="entry-label">Entry {{ i + 1 }}</span>
           <div class="entry-header-actions">
             <label class="checkbox-label">
-              <input type="checkbox" [formControl]="asFormGroup(exp).get('isInternship')!" />
+              <input type="checkbox" formControlName="isInternship" />
               Internship
             </label>
             <button type="button" class="btn-remove" (click)="removeExperience(i)" *ngIf="experienceArray.length > 1">✕</button>

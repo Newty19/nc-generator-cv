@@ -3,17 +3,33 @@
   <!-- TOP BAR -->
   <header class="topbar">
     <div class="topbar-brand">
-      <span class="topbar-icon">📄</span>
-      <span class="topbar-title">CV Generator</span>
+      <img src="favicon.svg" alt="NewtCode" class="topbar-logo" />
+      <span class="topbar-title">Curriculum Vitae Generator</span>
     </div>
-    <button
-      class="btn-export"
-      (click)="exportPdf()"
-      [disabled]="exporting"
-    >
-      <span *ngIf="!exporting">⬇ Export PDF</span>
-      <span *ngIf="exporting">Generating…</span>
-    </button>
+
+    <div class="topbar-actions">
+      <!-- Save JSON -->
+      <button class="btn-secondary" (click)="saveJson()" title="Save current data as JSON">
+        💾 Save
+      </button>
+
+      <!-- Load JSON (hidden file input triggered by button) -->
+      <label class="btn-secondary" title="Load data from JSON file">
+        📂 Load
+        <input
+          type="file"
+          accept=".json"
+          (change)="loadJson($event)"
+          style="display:none"
+        />
+      </label>
+
+      <!-- Export PDF -->
+      <button class="btn-export" (click)="exportPdf()" [disabled]="exporting">
+        @if (!exporting) { <span>⬇ Export PDF</span> }
+        @if (exporting)  { <span>Generating…</span>  }
+      </button>
+    </div>
   </header>
 
   <!-- MAIN LAYOUT -->
@@ -29,10 +45,22 @@
       <div class="preview-label">Preview</div>
       <div class="preview-scroll">
         <div class="preview-paper-wrapper">
-          <app-cv-template #cvTemplateRef />
+          <app-cv-template />
         </div>
       </div>
     </section>
 
   </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <span>Built by</span>
+    <a href="https://newt-code-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-link">
+      <img src="favicon.svg" alt="NewtCode" class="footer-logo" />
+      NewtCode
+    </a>
+    <span class="footer-divider">·</span>
+    <span>© {{ year }} All rights reserved</span>
+  </footer>
+
 </div>
